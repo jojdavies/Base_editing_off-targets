@@ -1,7 +1,6 @@
-#!/usr/bin/perl -w
-
 use strict;
-
+use warnings;
+use File::Basename;
 # Data need to be analysed as follows
 # 1. Trim adaptors (e.g. trim_galore)
 # 2. Align with Bowtie2:
@@ -15,13 +14,19 @@ use strict;
 #       vcftools --vcf filename.vcf --bed Negative_strand_coords.bed --out ${filename}_Neg_strand.txt --recode --recode-INFO-all
 # 5. Analyse the resulting files with this script
 
-my @files = $ARGV[0]
+open my $handle, '<', $ARGV[0];
+chomp(my @files = <$handle>);
+close $handle;
 
+print($files[0]);
 my %counters;
 my %allele;
 my %allele_freq;
 my %list;
-open(FHOUT, ">VCFparser_multi_ouptut_$strand.txt") or die "Cannot open file output file!\n";
+my $strand='Pos_strand';
+print $strand;
+
+open(FHOUT, ">VCFparser_multi_output_$strand.txt") or die "Cannot open file output file!\n";
 open(FHOUTLIST, ">VCFparser_list_$strand.txt") or die "Cannot open file output file!\n";
 
 foreach my $filename_and_path(@files)
